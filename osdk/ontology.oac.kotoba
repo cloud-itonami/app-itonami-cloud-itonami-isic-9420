@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9420
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tradeunionoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9420")
+  (:iri-base "https://itonami.cloud/ns/trade-union-operations#")
+
+  (class :trade-union-operations/DisputeIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-operations/DomainGovernedArtifact])
+    (:primary-key :trade-union-operations/entityId)
+    (:required [:trade-union-operations/entityId :trade-union-operations/memberId :trade-union-operations/disputeCategory :trade-union-operations/filedAt :trade-union-operations/severityScore :trade-union-operations/isUrgent])
+    (:invariant "Every DisputeIntake must be triaged within 24 hours of filedAt; severityScore must be assigned before routing.")
+    (:meaning "governor"))
+
+  (class :trade-union-operations/GrievanceVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-operations/DomainGovernedArtifact])
+    (:primary-key :trade-union-operations/entityId)
+    (:required [:trade-union-operations/entityId :trade-union-operations/disputeId :trade-union-operations/evidenceCount :trade-union-operations/verificationResult :trade-union-operations/verifiedAt :trade-union-operations/confidenceLevel])
+    (:invariant "GrievanceVerification cannot reach 'verified' status unless evidenceCount >= 3 and confidenceLevel >= 0.8.")
+    (:meaning "invariant"))
+
+  (class :trade-union-operations/ComplianceFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-operations/DomainGovernedArtifact])
+    (:primary-key :trade-union-operations/entityId)
+    (:required [:trade-union-operations/entityId :trade-union-operations/flagType :trade-union-operations/regulatoryBody :trade-union-operations/raisedAt :trade-union-operations/isResolved :trade-union-operations/riskScore])
+    (:invariant "StrikeAuthorization requires voteThresholdMet = true and memberVoteCount >= 60% of active membership before legalClearance can be granted.")
+    (:meaning "policy"))
+
+  (class :trade-union-operations/StrikeAuthorization
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-operations/DomainGovernedArtifact])
+    (:primary-key :trade-union-operations/entityId)
+    (:required [:trade-union-operations/entityId :trade-union-operations/proposedStartDate :trade-union-operations/memberVoteCount :trade-union-operations/voteThresholdMet :trade-union-operations/legalClearance :trade-union-operations/authorizedAt])
+    (:invariant "No StrikeAuthorization may proceed to authorizedAt if any associated ComplianceFlag has isResolved = false.")
+    (:meaning "invariant"))
+
+  (class :trade-union-operations/BargainingPosition
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-operations/DomainGovernedArtifact])
+    (:primary-key :trade-union-operations/entityId)
+    (:required [:trade-union-operations/entityId :trade-union-operations/positionTitle :trade-union-operations/demandAmount :trade-union-operations/finalizedAt :trade-union-operations/isPublic :trade-union-operations/negotiationRound])
+    (:invariant "BargainingPosition.finalizedAt must be set only after all linked StrikeAuthorizations have reached terminal state.")
+    (:meaning "policy"))
+
+  (class :trade-union-operations/UnionMember
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-operations/DomainGovernedArtifact])
+    (:primary-key :trade-union-operations/entityId)
+    (:required [:trade-union-operations/entityId :trade-union-operations/memberName :trade-union-operations/duesPaidThrough :trade-union-operations/isActive :trade-union-operations/joinedAt :trade-union-operations/participationRate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered member of the trade union with identity, dues status, and participation records."))
+
+  (relation :trade-union-operations/disputeHasVerification
+    (:from :trade-union-operations/DisputeIntake)
+    (:to :trade-union-operations/GrievanceVerification)
+    (:foreign-key :trade-union-operations/entityId))
+
+  (relation :trade-union-operations/verificationTriggersCompliance
+    (:from :trade-union-operations/GrievanceVerification)
+    (:to :trade-union-operations/ComplianceFlag)
+    (:foreign-key :trade-union-operations/entityId))
+
+  (relation :trade-union-operations/complianceBlocksStrike
+    (:from :trade-union-operations/ComplianceFlag)
+    (:to :trade-union-operations/StrikeAuthorization)
+    (:foreign-key :trade-union-operations/entityId))
+
+  (relation :trade-union-operations/strikeInformsBargaining
+    (:from :trade-union-operations/StrikeAuthorization)
+    (:to :trade-union-operations/BargainingPosition)
+    (:foreign-key :trade-union-operations/entityId))
+
+  (relation :trade-union-operations/memberFilesDispute
+    (:from :trade-union-operations/UnionMember)
+    (:to :trade-union-operations/DisputeIntake)
+    (:foreign-key :trade-union-operations/entityId))
+
+  (action :trade-union-operations/file-dispute-intake
+    (:target :trade-union-operations/DisputeIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new dispute intake record from a member-submitted grievance form."))
+
+  (action :trade-union-operations/verify-grievance-evidence
+    (:target :trade-union-operations/GrievanceVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates evidence collection and verification workflow for a filed grievance."))
+
+  (action :trade-union-operations/raise-compliance-flag
+    (:target :trade-union-operations/ComplianceFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a regulatory or contractual compliance concern arising from verified grievance findings."))
+
+  (action :trade-union-operations/authorize-strike-action
+    (:target :trade-union-operations/StrikeAuthorization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates the strike authorization process including member vote tally and legal clearance check."))
+
+  (action :trade-union-operations/finalize-bargaining-position
+    (:target :trade-union-operations/BargainingPosition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Locks and publishes a finalized bargaining position after internal consensus review."))
+
+  (action :trade-union-operations/register-union-member
+    (:target :trade-union-operations/UnionMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Onboards a new union member with identity verification and dues enrollment."))
+
+)

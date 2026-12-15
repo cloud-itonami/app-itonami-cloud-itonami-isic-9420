@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-942-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9420",
+  "ontologySha256": "e946864a051f39bbbaf324787e13f015e1fddb1045d15ae81d7b0027629fc1f9",
+  "ontologyMetadataSha256": "abcf551f2ec8e8b9c8fecbcb7a511dc354967efe3c2bfccfb18fc67dfd8dc7e0",
+  "sdkTreeSha256": "bad9821caae2b2f986be1d18d3eed8be1fee215d6e21268b56d4c7aa7b015dd5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "268e42522ae71719693f25a41374a1d9c5399fbb0fc6c10c33edd4fa9b538be3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9e18e0d1a99869b69d8e9509eb860c15b13273a2452706547cc06eeb9862730a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "39afb98a6ab420cd26b5f63d7aed51c85117783f14343807dc6915360caf75a4"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeStrikeAction.ts",
+      "sha256": "8ad965614f386061c114abc43e30b4c13dfaafc9872ffc3339737686ff72edeb"
+    },
+    {
+      "path": "sdk/ontology/actions/fileDisputeIntake.ts",
+      "sha256": "711c972f2ee002df09127ea38b4d5fbc37a27fa2cb323956f16bef7830ea34ac"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeBargainingPosition.ts",
+      "sha256": "9b359138b26d75a98a7b293d77ca7339cc5e25b593e22560af64a652f0c3a84e"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseComplianceFlag.ts",
+      "sha256": "690678e6b7878655fcf4bc523b30386091c3529ed3c5d5e117eff9549e29e6c6"
+    },
+    {
+      "path": "sdk/ontology/actions/registerUnionMember.ts",
+      "sha256": "c5f2325ee3e414fd2524862607d35509c278fb9f7ab0bb4235b4c657e7334633"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyGrievanceEvidence.ts",
+      "sha256": "caa769c340b88aab7846d298216b141bd1b8b91acd1f05123415c6813991bab2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "00586ba0a2d5f9b7a950f926402d65811d6b8a6d12a7cb54e8044d64aa0ffdb2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "00b397707fa5cb049cae4bf7555b46d85054e79db91116ced69f9560b5e96bed"
+    },
+    {
+      "path": "sdk/ontology/objects/BargainingPosition.ts",
+      "sha256": "88a1c2e64f37e308be933fcba0011ae205319bc773564be51169d068e8f13b3e"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceFlag.ts",
+      "sha256": "6f4a99f3cfb70069922f05515b14bb9c04afcb0a4b733e47a6dc587d48c7a142"
+    },
+    {
+      "path": "sdk/ontology/objects/DisputeIntake.ts",
+      "sha256": "b04bd07eaa8add57e29da2119c8cc851f7149d88b1e225b1d33191c8b412c55d"
+    },
+    {
+      "path": "sdk/ontology/objects/GrievanceVerification.ts",
+      "sha256": "bcd98ec75370f46e1e854018d5a2be03d55f76fe479244ad4ff622800a69ce64"
+    },
+    {
+      "path": "sdk/ontology/objects/StrikeAuthorization.ts",
+      "sha256": "4fa75b2ec86b19a6b4c2b18d9429aa0de766e0b70a22756793ce7b83c2ccfbdb"
+    },
+    {
+      "path": "sdk/ontology/objects/UnionMember.ts",
+      "sha256": "9744d7c83c77d1738877e7ed339cf7eceea135d91516a2d242d22e4a66065e2f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
