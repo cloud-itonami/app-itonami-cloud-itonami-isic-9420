@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-9420" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-942-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.tradeunionoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic9420" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic9420" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Trade Union Governance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 9420 trade-union operations covering dispute intake, grievance verification, compliance screening, strike authorization, and bargaining-position finalization." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/trade-union-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-9420 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-9420: cloud-itonami-isic-9420" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic9420ToRepositoryAnchor",
+    "fromObject": "Isic9420SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic9420ToCanonicalParent",
+    "fromObject": "Isic9420SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-9420-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "DisputeIntake": "entityId",
-  "GrievanceVerification": "entityId",
-  "ComplianceFlag": "entityId",
-  "StrikeAuthorization": "entityId",
-  "BargainingPosition": "entityId",
-  "UnionMember": "entityId"
+  "Isic9420SchemeEntry": "schemeEntryId",
+  "Isic9420ConceptNode": "conceptNodeId",
+  "Isic9420CrosswalkEdge": "crosswalkEdgeId",
+  "Isic9420Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "file-dispute-intake": {
-    "objectType": "DisputeIntake",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic9420SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-grievance-evidence": {
-    "objectType": "GrievanceVerification",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic9420ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "raise-compliance-flag": {
-    "objectType": "ComplianceFlag",
-    "primaryKey": "entityId"
-  },
-  "authorize-strike-action": {
-    "objectType": "StrikeAuthorization",
-    "primaryKey": "entityId"
-  },
-  "finalize-bargaining-position": {
-    "objectType": "BargainingPosition",
-    "primaryKey": "entityId"
-  },
-  "register-union-member": {
-    "objectType": "UnionMember",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic9420CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
